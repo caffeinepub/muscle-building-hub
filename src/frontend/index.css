@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+    --radius-lg: 0.75rem;
+    
+    /* Light mode - off-white with dark charcoal text */
+    --background: 0.98 0.005 50;
+    --foreground: 0.18 0.01 280;
+    --card: 0.99 0.005 50;
+    --card-foreground: 0.18 0.01 280;
+    --popover: 0.99 0.005 50;
+    --popover-foreground: 0.18 0.01 280;
+    
+    /* Electric orange primary */
+    --primary: 0.65 0.22 35;
+    --primary-foreground: 0.98 0.005 50;
+    
+    /* Steel blue-gray secondary */
+    --secondary: 0.45 0.04 250;
+    --secondary-foreground: 0.98 0.005 50;
+    
+    /* Muted grays */
+    --muted: 0.92 0.005 50;
+    --muted-foreground: 0.50 0.01 280;
+    
+    /* Accent - neon orange */
+    --accent: 0.70 0.25 30;
+    --accent-foreground: 0.15 0.01 280;
+    
+    --destructive: 0.55 0.22 20;
+    --destructive-foreground: 0.98 0.005 50;
+    
+    --border: 0.85 0.01 280;
+    --input: 0.90 0.01 280;
+    --ring: 0.65 0.22 35;
+    
+    --chart-1: 0.65 0.22 35;
+    --chart-2: 0.45 0.04 250;
+    --chart-3: 0.70 0.25 30;
+    --chart-4: 0.55 0.18 15;
+    --chart-5: 0.40 0.06 260;
+    
+    --sidebar: 0.96 0.005 50;
+    --sidebar-foreground: 0.18 0.01 280;
+    --sidebar-primary: 0.65 0.22 35;
+    --sidebar-primary-foreground: 0.98 0.005 50;
+    --sidebar-accent: 0.92 0.005 50;
+    --sidebar-accent-foreground: 0.18 0.01 280;
+    --sidebar-border: 0.85 0.01 280;
+    --sidebar-ring: 0.65 0.22 35;
+  }
+
+  .dark {
+    /* Dark mode - deep charcoal to black with high contrast */
+    --background: 0.12 0.01 280;
+    --foreground: 0.98 0.005 50;
+    --card: 0.16 0.015 280;
+    --card-foreground: 0.98 0.005 50;
+    --popover: 0.14 0.015 280;
+    --popover-foreground: 0.98 0.005 50;
+    
+    /* Electric orange primary - slightly brighter in dark mode */
+    --primary: 0.70 0.24 35;
+    --primary-foreground: 0.12 0.01 280;
+    
+    /* Steel blue-gray secondary */
+    --secondary: 0.35 0.06 250;
+    --secondary-foreground: 0.98 0.005 50;
+    
+    /* Muted grays */
+    --muted: 0.25 0.015 280;
+    --muted-foreground: 0.65 0.01 280;
+    
+    /* Accent - neon orange */
+    --accent: 0.75 0.26 30;
+    --accent-foreground: 0.12 0.01 280;
+    
+    --destructive: 0.60 0.24 20;
+    --destructive-foreground: 0.98 0.005 50;
+    
+    --border: 0.30 0.02 280;
+    --input: 0.25 0.015 280;
+    --ring: 0.70 0.24 35;
+    
+    --chart-1: 0.70 0.24 35;
+    --chart-2: 0.50 0.08 250;
+    --chart-3: 0.75 0.26 30;
+    --chart-4: 0.60 0.20 15;
+    --chart-5: 0.45 0.08 260;
+    
+    --sidebar: 0.14 0.015 280;
+    --sidebar-foreground: 0.98 0.005 50;
+    --sidebar-primary: 0.70 0.24 35;
+    --sidebar-primary-foreground: 0.12 0.01 280;
+    --sidebar-accent: 0.25 0.015 280;
+    --sidebar-accent-foreground: 0.98 0.005 50;
+    --sidebar-border: 0.30 0.02 280;
+    --sidebar-ring: 0.70 0.24 35;
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Outfit', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .diagonal-clip {
+    clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+  }
+  
+  .diagonal-clip-reverse {
+    clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%);
+  }
+  
+  .text-gradient {
+    background: linear-gradient(135deg, oklch(var(--primary)), oklch(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
